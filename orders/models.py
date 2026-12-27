@@ -38,11 +38,12 @@ class RefundRequest(models.Model):
     STATUS_CHOICES = [
             ("pending", "Pending"),
             ("approved", "Approved"),
-            ("delivered", "Delivered"),
+            ("denied", "Denied"),
         ]
      
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="refund_requests")
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="refund_requests")
+    reason = models.TextField(null=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="pending")
     created_at = models.DateTimeField()
 
